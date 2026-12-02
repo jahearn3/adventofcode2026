@@ -27,3 +27,26 @@ for char in data:
     ans += step
 
 print(ans)
+
+# Part 2
+r = data.count('r')
+o = data.count('o')
+y = data.count('y')
+g = data.count('g')
+b = data.count('b')
+v = data.count('v')
+print(r, o, y, g, b, v)
+ans = 0
+ans += r * 6
+if o > 0:
+    ans += (o - 1) * 6
+if y > 0:
+    ans += (y - 1) * 6
+if g > 0:
+    ans += (g - 1) * 6
+if b > 0:
+    ans += (b - 1) * 6
+if v > 0:
+    ans += (v - 1) * 6
+ans += 19
+print(ans)
