@@ -35,18 +35,19 @@ y = data.count('y')
 g = data.count('g')
 b = data.count('b')
 v = data.count('v')
-print(r, o, y, g, b, v)
+colors = [r, v, b, g, y, o]
 ans = 0
-ans += r * 6
-if o > 0:
-    ans += (o - 1) * 6
-if y > 0:
-    ans += (y - 1) * 6
-if g > 0:
-    ans += (g - 1) * 6
-if b > 0:
-    ans += (b - 1) * 6
-if v > 0:
-    ans += (v - 1) * 6
-ans += 19
+jump = 5
+for i, c in enumerate(colors):
+    if c > 0:
+        if i == 0:
+            ans += c * 6
+        else:
+            ans += (c - 1) * 6
+    else:
+        jump -= 1
+    if i < len(colors) - 1 and c > 0:
+        ans += jump
+        jump = 5
+
 print(ans)
