@@ -23,18 +23,10 @@ for i, row in enumerate(data):
 print(len(squares))
 
 # Part 2
-squares = set()
+# grid-aligned squares are already accounted for; just add rotated squares
 for i, row in enumerate(data):
     for j, char in enumerate(row):
         if char == '#':
-            # grid-aligned squares
-            for k in range(1, len(row) - j):
-                if (i + k < len(data)
-                        and row[j + k] == '#'
-                        and data[i + k][j] == '#'
-                        and data[i + k][j + k] == '#'):
-                    squares.add((i, j, k))
-            # rotated squares
             for m in range(1, len(data) - i):
                 for n in range(1, len(row) - j):
                     if (i + m + n < len(data)

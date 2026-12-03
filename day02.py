@@ -23,7 +23,6 @@ for char in data:
                 print('Error')
                 break
     next_idx = (next_idx + step) % len(pattern)
-    # print(step)
     ans += step
 
 print(ans)
