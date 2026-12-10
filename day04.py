@@ -29,3 +29,24 @@ for line in data:
             break
 
 print(ans)
+
+# Part 2
+barcode = ''
+for line in data:
+    barcode += line
+
+for length in range(1, len(barcode) + 1):
+    colors = {}
+    conflict = False
+
+    for idx, color in enumerate(barcode):
+        if color == '?':
+            continue
+        position = idx % length
+        if position in colors and colors[position] != color:
+            conflict = True
+            break
+        colors[position] = color
+    if not conflict:
+        print(length)
+        break
