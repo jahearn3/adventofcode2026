@@ -72,3 +72,20 @@ for i in range(4):
                     resulting_numbers.add(value3)
 
 print(sum(resulting_numbers))
+
+# Part 2
+reachable = set()
+pending = [0]
+
+while pending:
+    value = pending.pop()
+    if value in reachable:
+        continue
+    reachable.add(value)
+    for button in buttons:
+        next_value = press_button(value, button)
+        if next_value > 9999:
+            next_value = value  # the button has no effect
+        pending.append(next_value)
+
+print(sum(reachable))
