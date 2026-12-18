@@ -7,7 +7,7 @@ f = os.path.basename(__file__)
 day = f[3:5]
 
 data = ld.load_data(f"example{day}.txt")
-# data = ld.load_data(f"input{day}.txt")
+data = ld.load_data(f"input{day}.txt")
 
 ans = 0
 
@@ -20,31 +20,97 @@ base_print_times = {
     'J': 13
 }
 
-new_data = []
-# deduce - while loop?
-# after deducing one char, add all adjacent chars to a queue
+connections = {
+    "|": {"up", "down"},
+    "-": {"left", "right"},
+    "F": {"down", "right"},
+    "7": {"down", "left"},
+    "L": {"up", "right"},
+    "J": {"up", "left"},
+}
+
+directions = [
+    # direction, opposite direction, change in x, change in y
+    ("up", "down", 0, -1),
+    ("down", "up", 0, 1),
+    ("left", "right", -1, 0),
+    ("right", "left", 1, 0),
+]
+
+
+def possible_shapes(grid, x, y):
+    possible = []
+
+    for candidate in connections:
+        valid = True
+
+        for direction, opposite, dx, dy in directions:
+            nx, ny = x + dx, y + dy
+            connects = direction in connections[candidate]
+
+            if not (0 <= ny < len(grid) and 0 <= nx < len(grid[ny])):
+                if connects:  # Can't connect off the board.
+                    valid = False
+                    break
+            else:
+                neighbor = grid[ny][nx]
+
+                if neighbor == "#" and connects:
+                    valid = False
+                    break
+
+                if neighbor in connections:
+                    neighbor_connects = opposite in connections[neighbor]
+                    if connects != neighbor_connects:
+                        valid = False
+                        break
+
+        if valid:
+            possible.append(candidate)
+
+    return possible
+
+
+grid = [['' for _ in line] for line in data]
+queue = []
 for i, line in enumerate(data):
-    new_line = ''
     for j, char in enumerate(line):
         if char in ['#', '|', '-', 'F', '7', 'L', 'J']:
-            new_line += char
+            grid[i][j] = char
             continue
+        # Corners
         if i == 0 and j == 0:
-            new_line += 'F'
+            grid[i][j] = 'F'
         elif i == 0 and j == len(line) - 1:
-            new_line += '7'
+            grid[i][j] = '7'
         elif i == len(data) - 1 and j == 0:
-            new_line += 'L'
+            grid[i][j] = 'L'
         elif i == len(data) - 1 and j == len(line) - 1:
-            new_line += 'J'
-        # elif 
-        
+            grid[i][j] = 'J'
         else:
-            new_line += char
-    new_data.append(new_line)
+            grid[i][j] = char
+            queue.append((j, i))
+            grid[i][j] = '.'
+
+# deduce
+# after deducing one char, add all adjacent chars to a queue
+while queue:
+    x, y = queue.pop(0)
+    char = grid[y][x]
+
+    if char == '.':
+        possible = possible_shapes(grid, x, y)
+        if len(possible) == 1:
+            grid[y][x] = possible[0]
+
+            for _, _, dx, dy in directions:
+                nx, ny = x + dx, y + dy
+                if 0 <= ny < len(grid) and 0 <= nx < len(grid[ny]):
+                    if grid[ny][nx] == ".":
+                        queue.append((nx, ny))
+
 # count
-data = new_data
-for i, line in enumerate(data):
+for i, line in enumerate(grid):
     for j, char in enumerate(line):
         if char == '#':
             continue
